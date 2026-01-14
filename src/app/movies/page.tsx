@@ -3,16 +3,16 @@ import { MovieGrid } from '@/src/components/movie/movie-grid';
 import { Pagination } from '@/src/components/pagination';
 import { watch } from 'fs';
 
-const mockMovies = Array.from({ length: 12 }).map((_, i) => ({
+const mockNovelsUpdate = Array.from({ length: 12 }).map((_, i) => ({
   id: i + 1,
-  title: `Movie ${i + 1}`,
+  title: `Truyện ${i + 1}`,
   poster: '/demo/dune.jpg',
-  rating: 4,
-  label: 'Vietsub',
+  rating: 5,
+  label: 'Đã được phiên dịch',
 }));
 
 const titleMap: Record<string, string> = {
-  new: 'Truyện Mới Cập Nhật',
+  new: 'Truyện Mới Cập Nhật ',
   series: 'Truyện Bộ',
   recommendations: 'Có Thể Bạn Quan Tâm',
   watch: 'Phim ngắn',
@@ -26,13 +26,13 @@ export default function MovieList() {
   const totalPages = 5;
 
   return (
-    <div className="border-l border-r border-gray-300">
+    <div className="border-l border-r border-gray-700 bg-gray-900">
       <div className="mx-auto max-w-[1440px] px-4 py-6">
-        <h1 className="mb-4 text-xl font-bold">
+        <h1 className="mb-4 text-xl font-bold text-white">
           {titleMap[type ?? ''] ?? 'Danh sách phim'}
         </h1>
 
-        <MovieGrid movies={mockMovies} />
+        <MovieGrid movies={mockNovelsUpdate} slice={undefined} />
 
         <Pagination
           page={page}

@@ -23,7 +23,7 @@ export const MovieCard = ({
   return (
     <Link
       to={`/app/${type}/${id}`}
-      className="group relative block overflow-hidden rounded-md bg-white shadow transition hover:shadow-lg"
+      className="group relative block overflow-hidden rounded-md bg-gray-600 shadow transition hover:shadow-lg hover:bg-gray-500"
     >
       {/* BADGE */}
       {isAd && (
@@ -39,11 +39,11 @@ export const MovieCard = ({
       />
 
       <div className="p-2">
-        <h3 className="line-clamp-1 text-sm font-semibold text-gray-800">
+        <h3 className="line-clamp-1 text-sm font-semibold text-white">
           {title}
         </h3>
 
-        <div className="mt-1 flex items-center justify-between text-xs text-gray-500">
+        <div className="mt-1 flex items-center justify-between text-xs text-gray-300">
           <span>{label}</span>
           <div className="flex text-yellow-400">
             {'★'.repeat(rating)}
